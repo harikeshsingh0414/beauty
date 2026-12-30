@@ -18,12 +18,12 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-                withCredentials([aws(
+                withCredentials([[
                     $class: 'AmazonWebServicesCredentialsBinding',
                     credentialsId: '1523361c-a9ca-4785-9bda-c894c1b32a73',
                     accessKeyVariable: 'AWS_ACCESS_KEY_ID',
                     secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'
-                )]) {
+                ]]) {
                     bat 'aws s3 sync . s3://%BUCKET_NAME% --delete --exclude ".git/*" --exclude "Jenkinsfile"'
                 }
             }
