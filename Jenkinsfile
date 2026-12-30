@@ -1,6 +1,10 @@
 pipeline {
     agent any
-
+    
+    environment {
+        BUCKET_NAME = 'harikesh-beauty-site'
+    }
+    
     stages {
         stage('Checkout') {
             steps {
