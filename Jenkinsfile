@@ -4,8 +4,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/harikeshsingh0414/beauty/tree/Production' 
-              //checkout scm
+                //git 'https://github.com/harikeshsingh0414/beauty/tree/Production' 
+                checkout scm
             }
         }
         stage('Build') {
