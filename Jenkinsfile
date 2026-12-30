@@ -19,6 +19,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 withCredentials([aws(
+                    $class: 'AmazonWebServicesCredentialsBinding',
                     credentialsId: '1523361c-a9ca-4785-9bda-c894c1b32a73',
                     accessKeyVariable: 'AKIAQN3MS77O7XLCANA3',
                     secretKeyVariable: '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'
